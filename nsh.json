@@ -1,8 +1,40 @@
 {
   "name": "Squeeze Beat",
-  "id": "com.example.squeezebeat",
+  "id": "io.github.musez.squeezebeat",
   "version": "1.0.0",
   "build": 1,
   "appearance": "dark",
-  "theme": "theme.json"
+  "theme": "theme.json",
+  "icon": {
+    "ios": "assets/icon/ios.svg",
+    "macos": "assets/icon/macos.svg"
+  },
+  "ios": {
+    "infoPlist": {
+      "UISupportedInterfaceOrientations": [
+        "UIInterfaceOrientationPortrait"
+      ],
+      "UIBackgroundModes": [
+        "audio"
+      ],
+      "ITSAppUsesNonExemptEncryption": false
+    },
+    "launchScreen": {
+      "background": "#08090b"
+    }
+  },
+  "macos": {
+    "infoPlist": {
+      "LSApplicationCategoryType": "public.app-category.healthcare-fitness"
+    }
+  },
+  "updater": {
+    "github": "muse-z/squeeze-beat",
+    "publicKey": "A/4ZIPvKPxtVLQKABTEFwqQOLez9uGOK00AAf8gLNNk=",
+    "packages": {
+      "roots": [
+        "HJX8sm+7s5Yy0/hZEMrlh67oKUrxF+95g0hPJMP+eWs="
+      ]
+    }
+  }
 }

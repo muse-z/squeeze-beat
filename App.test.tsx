@@ -28,6 +28,7 @@ test("the main button plays and pauses the track", async () => {
   await app.press("暂停");
   await app.waitFor("继续");
   expect(app.audio().map((call) => call.command)).toContain("pause");
+  expect(app.shows("更新")).toBe(false); // Nothing to update to in a development run.
 });
 
 test("starting over seeks the track to its start", async () => {

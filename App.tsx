@@ -1,6 +1,7 @@
 import { mount, platform } from "nsh";
 import { Window } from "nsh/desktop";
 import { Practice } from "./src/Practice";
+import { watchForUpdates } from "./src/updates";
 
 mount(() =>
   platform.desktop ? (
@@ -11,3 +12,5 @@ mount(() =>
     <Practice />
   ),
 );
+
+watchForUpdates();

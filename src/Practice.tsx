@@ -4,6 +4,7 @@ import { Lane } from "./Lane";
 import { duration, error, hint, position, restart, squeezing, status, toggle, track } from "./session";
 import { Target } from "./Target";
 import { Button, ProgressBar } from "./ui";
+import { UpdateBanner } from "./UpdateBanner";
 
 const TOGGLE_LABEL = { idle: "开始", playing: "暂停", paused: "继续", ended: "再来一次" } as const;
 
@@ -24,6 +25,7 @@ export function Practice() {
         <ProgressBar value={(position() / duration()) * 100} label="播放进度" />
       </View>
 
+      <UpdateBanner />
       <Lane />
       <Target />
 

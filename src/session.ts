@@ -1,4 +1,4 @@
-import { AudioPlayer, computed, createAnimatedValue, signal } from "nsh";
+import { AudioPlayer, computed, createAnimatedValue, MediaSession, signal } from "nsh";
 import trackUrl from "../assets/practice-82bpm.wav";
 import { buildChart, phaseAt } from "./chart";
 import { motion } from "./motion";
@@ -46,6 +46,21 @@ export const hint = computed(() => {
 
 const player = new AudioPlayer(trackUrl);
 
+/**
+ * Tells the system what plays. On iPhone this is also what makes the track
+ * sound with the silent switch on, and keeps it going once the screen locks.
+ */
+function publish(state: "playing" | "paused") {
+  MediaSession.metadata = { title: track.title, artist: "Squeeze Beat" };
+  MediaSession.playbackState = state;
+}
+MediaSession.setActionHandler("play", () => {
+  if (statusSignal() !== "playing") toggle();
+});
+MediaSession.setActionHandler("pause", () => {
+  if (statusSignal() === "playing") toggle();
+});
+
 // The player reports its position only about 4 times a second, so the clock
 // runs between reports: `anchorSeconds` at `anchorAt`, moving while `running`.
 let anchorSeconds = 0;
@@ -90,15 +105,18 @@ player.on("end", () => {
   setRunning(false);
   anchor(durationSignal());
   statusSignal.set("ended");
+  publish("paused");
 });
 player.on("error", ({ code }) => {
   setRunning(false);
   statusSignal.set("paused");
+  publish("paused");
   errorSignal.set(`音轨无法播放（${code}）`);
 });
 
 async function start() {
   errorSignal.set(null);
+  publish("playing"); // Before the sound starts, so its first beat is heard too.
   try {
     await player.play();
   } catch {
@@ -114,6 +132,7 @@ export function toggle() {
     player.pause();
     setRunning(false);
     statusSignal.set("paused");
+    publish("paused");
     return;
   }
   if (statusSignal() === "ended") {
